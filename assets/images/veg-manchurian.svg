@@ -1,0 +1,30 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+  <defs>
+    <linearGradient id="bg_veg-manchurian" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4E1E12"/>
+      <stop offset="100%" stop-color="#260D07"/>
+    </linearGradient>
+    <radialGradient id="plate_veg-manchurian" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="82%" stop-color="#F6EDE0"/>
+      <stop offset="100%" stop-color="#DFCBB2"/>
+    </radialGradient>
+    <filter id="shadow_veg-manchurian" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1E0E07" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <rect width="400" height="280" fill="url(#bg_veg-manchurian)"/>
+  <circle cx="345" cy="35" r="70" fill="#FFFFFF" opacity="0.06"/>
+  <circle cx="55" cy="245" r="90" fill="#FFFFFF" opacity="0.05"/>
+    <ellipse cx="200" cy="150" rx="118" ry="86" fill="#F8F2E8" filter="url(#shadow_veg-manchurian)" stroke="#D4B598" stroke-width="3"/>
+  <ellipse cx="200" cy="146" rx="92" ry="64" fill="#8C2A14"/>
+  <circle cx="168" cy="134" r="22" fill="#5E230E" stroke="#3D1406" stroke-width="2"/>
+  <circle cx="222" cy="130" r="22" fill="#6A2811" stroke="#3D1406" stroke-width="2"/>
+  <circle cx="182" cy="166" r="22" fill="#6A2811" stroke="#3D1406" stroke-width="2"/>
+  <circle cx="232" cy="164" r="20" fill="#5E230E" stroke="#3D1406" stroke-width="2"/>
+  <g stroke="#58B947" stroke-width="4" stroke-linecap="round">
+    <line x1="164" y1="126" x2="174" y2="122"/>
+    <line x1="216" y1="124" x2="226" y2="128"/>
+    <line x1="196" y1="154" x2="206" y2="150"/>
+  </g>
+</svg>

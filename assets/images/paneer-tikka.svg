@@ -1,0 +1,33 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+  <defs>
+    <linearGradient id="bg_paneer-tikka" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4B2514"/>
+      <stop offset="100%" stop-color="#2C1308"/>
+    </linearGradient>
+    <radialGradient id="plate_paneer-tikka" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="82%" stop-color="#F6EDE0"/>
+      <stop offset="100%" stop-color="#DFCBB2"/>
+    </radialGradient>
+    <filter id="shadow_paneer-tikka" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1E0E07" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <rect width="400" height="280" fill="url(#bg_paneer-tikka)"/>
+  <circle cx="345" cy="35" r="70" fill="#FFFFFF" opacity="0.06"/>
+  <circle cx="55" cy="245" r="90" fill="#FFFFFF" opacity="0.05"/>
+    <ellipse cx="200" cy="148" rx="125" ry="96" fill="url(#plate_paneer-tikka)" filter="url(#shadow_paneer-tikka)"/>
+  <ellipse cx="200" cy="148" rx="102" ry="76" fill="none" stroke="#E5D1B8" stroke-width="2"/>
+  <circle cx="272" cy="128" r="24" fill="#2D7A3A" stroke="#E8DEC8" stroke-width="3"/>
+  <circle cx="272" cy="128" r="17" fill="#46A049"/>
+  <line x1="102" y1="185" x2="270" y2="95" stroke="#8C6239" stroke-width="5" stroke-linecap="round"/>
+  <rect x="130" y="142" width="32" height="30" rx="6" transform="rotate(-28 146 157)" fill="#E6641E" stroke="#9D2E08" stroke-width="2"/>
+  <rect x="168" y="122" width="32" height="30" rx="6" transform="rotate(-28 184 137)" fill="#F07B22" stroke="#9D2E08" stroke-width="2"/>
+  <rect x="206" y="102" width="32" height="30" rx="6" transform="rotate(-28 222 117)" fill="#E6641E" stroke="#9D2E08" stroke-width="2"/>
+  <ellipse cx="163" cy="147" rx="10" ry="14" transform="rotate(-28 163 147)" fill="#3E9E44"/>
+  <ellipse cx="202" cy="127" rx="10" ry="14" transform="rotate(-28 202 127)" fill="#D9453B"/>
+  <circle cx="144" cy="154" r="3" fill="#3B1506"/>
+  <circle cx="186" cy="133" r="3" fill="#3B1506"/>
+  <circle cx="222" cy="115" r="3" fill="#3B1506"/>
+  <path d="M120 190 Q150 205 185 190" stroke="#A6D96A" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

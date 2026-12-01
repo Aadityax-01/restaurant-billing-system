@@ -1,0 +1,24 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+  <defs>
+    <linearGradient id="bg_masala-chai" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4D2614"/>
+      <stop offset="100%" stop-color="#271108"/>
+    </linearGradient>
+    <radialGradient id="plate_masala-chai" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="82%" stop-color="#F6EDE0"/>
+      <stop offset="100%" stop-color="#DFCBB2"/>
+    </radialGradient>
+    <filter id="shadow_masala-chai" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1E0E07" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <rect width="400" height="280" fill="url(#bg_masala-chai)"/>
+  <circle cx="345" cy="35" r="70" fill="#FFFFFF" opacity="0.06"/>
+  <circle cx="55" cy="245" r="90" fill="#FFFFFF" opacity="0.05"/>
+    <ellipse cx="200" cy="198" rx="94" ry="24" fill="#F2E6D8" filter="url(#shadow_masala-chai)"/>
+  <path d="M252 130 C282 130 282 172 246 172" fill="none" stroke="#F7EFE4" stroke-width="11" stroke-linecap="round"/>
+  <path d="M142 115 L258 115 L242 195 Q200 208 158 195 Z" fill="#F7EFE4" stroke="#D1BFA9" stroke-width="3"/>
+  <ellipse cx="200" cy="115" rx="58" ry="16" fill="#C97E42" stroke="#D1BFA9" stroke-width="3"/>
+  <path d="M180 86 Q170 68 182 54 M202 82 Q212 65 200 48 M222 86 Q214 68 224 54" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.65"/>
+</svg>

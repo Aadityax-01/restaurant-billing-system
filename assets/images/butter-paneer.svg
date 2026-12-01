@@ -1,0 +1,29 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+  <defs>
+    <linearGradient id="bg_butter-paneer" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#612A12"/>
+      <stop offset="100%" stop-color="#321307"/>
+    </linearGradient>
+    <radialGradient id="plate_butter-paneer" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="82%" stop-color="#F6EDE0"/>
+      <stop offset="100%" stop-color="#DFCBB2"/>
+    </radialGradient>
+    <filter id="shadow_butter-paneer" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1E0E07" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <rect width="400" height="280" fill="url(#bg_butter-paneer)"/>
+  <circle cx="345" cy="35" r="70" fill="#FFFFFF" opacity="0.06"/>
+  <circle cx="55" cy="245" r="90" fill="#FFFFFF" opacity="0.05"/>
+    <ellipse cx="200" cy="162" rx="108" ry="82" fill="#9E4721" filter="url(#shadow_butter-paneer)"/>
+  <ellipse cx="200" cy="156" rx="104" ry="78" fill="#C86428" stroke="#F0A85B" stroke-width="4"/>
+  <ellipse cx="200" cy="150" rx="88" ry="64" fill="#DE5E1E"/>
+  <path d="M150 148 Q200 116 245 148 Q200 182 155 152" fill="none" stroke="#FFF4DF" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+  <rect x="162" y="132" width="22" height="20" rx="4" fill="#FFF7E6" stroke="#D96B27" stroke-width="2"/>
+  <rect x="206" y="126" width="24" height="20" rx="4" fill="#FFF7E6" stroke="#D96B27" stroke-width="2"/>
+  <rect x="184" y="156" width="22" height="20" rx="4" fill="#FFF7E6" stroke="#D96B27" stroke-width="2"/>
+  <rect x="220" y="154" width="20" height="18" rx="4" fill="#FFF7E6" stroke="#D96B27" stroke-width="2"/>
+  <circle cx="196" cy="144" r="5" fill="#3D9944"/>
+  <circle cx="204" cy="140" r="4" fill="#4CAF50"/>
+</svg>

@@ -1,0 +1,31 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+  <defs>
+    <linearGradient id="bg_hakka-noodles" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#542615"/>
+      <stop offset="100%" stop-color="#281008"/>
+    </linearGradient>
+    <radialGradient id="plate_hakka-noodles" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="82%" stop-color="#F6EDE0"/>
+      <stop offset="100%" stop-color="#DFCBB2"/>
+    </radialGradient>
+    <filter id="shadow_hakka-noodles" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1E0E07" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <rect width="400" height="280" fill="url(#bg_hakka-noodles)"/>
+  <circle cx="345" cy="35" r="70" fill="#FFFFFF" opacity="0.06"/>
+  <circle cx="55" cy="245" r="90" fill="#FFFFFF" opacity="0.05"/>
+    <ellipse cx="200" cy="158" rx="114" ry="80" fill="#2A1D18" filter="url(#shadow_hakka-noodles)" stroke="#D96B27" stroke-width="4"/>
+  <ellipse cx="200" cy="146" rx="95" ry="62" fill="#F5C96B"/>
+  <g fill="none" stroke="#D9982B" stroke-width="5" stroke-linecap="round">
+    <path d="M125 140 Q165 110 205 140 T275 135"/>
+    <path d="M120 154 Q160 128 210 156 T272 152"/>
+    <path d="M135 168 Q175 142 220 168 T265 164"/>
+    <path d="M145 126 Q190 105 245 126"/>
+  </g>
+  <rect x="162" y="132" width="20" height="6" rx="3" fill="#E34B26" transform="rotate(-15 162 132)"/>
+  <rect x="218" y="148" width="22" height="6" rx="3" fill="#46A049" transform="rotate(20 218 148)"/>
+  <line x1="245" y1="75" x2="295" y2="145" stroke="#8C4820" stroke-width="6" stroke-linecap="round"/>
+  <line x1="265" y1="70" x2="305" y2="142" stroke="#8C4820" stroke-width="6" stroke-linecap="round"/>
+</svg>

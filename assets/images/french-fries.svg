@@ -1,0 +1,29 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+  <defs>
+    <linearGradient id="bg_french-fries" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#592814"/>
+      <stop offset="100%" stop-color="#2C1107"/>
+    </linearGradient>
+    <radialGradient id="plate_french-fries" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="82%" stop-color="#F6EDE0"/>
+      <stop offset="100%" stop-color="#DFCBB2"/>
+    </radialGradient>
+    <filter id="shadow_french-fries" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1E0E07" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <rect width="400" height="280" fill="url(#bg_french-fries)"/>
+  <circle cx="345" cy="35" r="70" fill="#FFFFFF" opacity="0.06"/>
+  <circle cx="55" cy="245" r="90" fill="#FFFFFF" opacity="0.05"/>
+    <ellipse cx="200" cy="222" rx="85" ry="18" fill="#1A0904" opacity="0.4"/>
+  <g fill="#F6C33E" stroke="#C98A1B" stroke-width="2">
+    <rect x="148" y="65" width="16" height="90" rx="5" transform="rotate(-12 156 110)"/>
+    <rect x="170" y="55" width="16" height="95" rx="5" transform="rotate(-4 178 102)"/>
+    <rect x="192" y="50" width="16" height="100" rx="5"/>
+    <rect x="214" y="56" width="16" height="95" rx="5" transform="rotate(5 222 102)"/>
+    <rect x="234" y="66" width="16" height="90" rx="5" transform="rotate(14 242 110)"/>
+  </g>
+  <path d="M138 118 L262 118 L244 218 L156 218 Z" fill="#C93322" stroke="#8C1D11" stroke-width="3"/>
+  <circle cx="200" cy="168" r="20" fill="#F6C33E"/>
+</svg>

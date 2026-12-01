@@ -1,0 +1,24 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+  <defs>
+    <linearGradient id="bg_sizzling-brownie" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3E1F12"/>
+      <stop offset="100%" stop-color="#1E0D06"/>
+    </linearGradient>
+    <radialGradient id="plate_sizzling-brownie" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="82%" stop-color="#F6EDE0"/>
+      <stop offset="100%" stop-color="#DFCBB2"/>
+    </radialGradient>
+    <filter id="shadow_sizzling-brownie" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1E0E07" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <rect width="400" height="280" fill="url(#bg_sizzling-brownie)"/>
+  <circle cx="345" cy="35" r="70" fill="#FFFFFF" opacity="0.06"/>
+  <circle cx="55" cy="245" r="90" fill="#FFFFFF" opacity="0.05"/>
+    <ellipse cx="200" cy="160" rx="126" ry="82" fill="#2A2726" filter="url(#shadow_sizzling-brownie)" stroke="#554F4D" stroke-width="4"/>
+  <rect x="135" y="122" width="130" height="72" rx="10" fill="#3D1E10" stroke="#261108" stroke-width="3"/>
+  <circle cx="200" cy="130" r="32" fill="#FFFDF6" stroke="#E5D7C3" stroke-width="2"/>
+  <path d="M174 124 Q200 148 226 122 L212 152 Q200 165 188 152 Z" fill="#240F06"/>
+  <path d="M126 105 Q116 86 128 70 M274 105 Q284 86 272 70" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.45"/>
+</svg>

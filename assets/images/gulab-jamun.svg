@@ -1,0 +1,27 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+  <defs>
+    <linearGradient id="bg_gulab-jamun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#562514"/>
+      <stop offset="100%" stop-color="#2B1007"/>
+    </linearGradient>
+    <radialGradient id="plate_gulab-jamun" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="82%" stop-color="#F6EDE0"/>
+      <stop offset="100%" stop-color="#DFCBB2"/>
+    </radialGradient>
+    <filter id="shadow_gulab-jamun" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1E0E07" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <rect width="400" height="280" fill="url(#bg_gulab-jamun)"/>
+  <circle cx="345" cy="35" r="70" fill="#FFFFFF" opacity="0.06"/>
+  <circle cx="55" cy="245" r="90" fill="#FFFFFF" opacity="0.05"/>
+    <ellipse cx="200" cy="158" rx="112" ry="80" fill="#D99B43" filter="url(#shadow_gulab-jamun)" stroke="#F5C973" stroke-width="4"/>
+  <ellipse cx="200" cy="150" rx="94" ry="64" fill="#A65A20"/>
+  <circle cx="170" cy="138" r="26" fill="#63260C" stroke="#3B1304" stroke-width="2"/>
+  <circle cx="226" cy="136" r="26" fill="#6E2B0E" stroke="#3B1304" stroke-width="2"/>
+  <circle cx="198" cy="168" r="26" fill="#592009" stroke="#3B1304" stroke-width="2"/>
+  <ellipse cx="162" cy="128" rx="8" ry="4" fill="#D6874B" opacity="0.55" transform="rotate(-25 162 128)"/>
+  <ellipse cx="218" cy="126" rx="8" ry="4" fill="#D6874B" opacity="0.55" transform="rotate(-25 218 126)"/>
+  <circle cx="172" cy="136" r="4" fill="#82C341"/><circle cx="228" cy="134" r="4" fill="#82C341"/><circle cx="198" cy="166" r="4" fill="#82C341"/>
+</svg>
