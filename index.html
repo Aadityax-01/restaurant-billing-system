@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spice &amp; Ember Bistro — Restaurant Billing System</title>
+  <meta name="description" content="Modern Restaurant POS and Billing System with menu filtering, cart management, GST &amp; discount calculation, invoice printing, and local order history." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- ==================== SIDEBAR NAVIGATION ==================== -->
+    <aside id="sidebar" class="sidebar" aria-label="Main Navigation">
+      <div class="sidebar-brand">
+        <img src="assets/images/logo.svg" alt="Spice &amp; Ember Bistro Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">Spice &amp; Ember</span>
+          <span class="brand-tagline">Restaurant POS</span>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Close navigation menu">
+          &#10005;
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" type="button" data-section="dashboardSection">
+          <span class="nav-icon" aria-hidden="true">&#9635;</span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" type="button" data-section="menuSection">
+          <span class="nav-icon" aria-hidden="true">&#127869;</span>
+          <span class="nav-label">Food Menu</span>
+        </button>
+        <button class="nav-item" type="button" data-section="billingSection">
+          <span class="nav-icon" aria-hidden="true">&#129534;</span>
+          <span class="nav-label">Order &amp; Billing</span>
+          <span id="navCartBadge" class="nav-badge" hidden>0</span>
+        </button>
+        <button class="nav-item" type="button" data-section="invoiceSection">
+          <span class="nav-icon" aria-hidden="true">&#128196;</span>
+          <span class="nav-label">Invoice</span>
+        </button>
+        <button class="nav-item" type="button" data-section="historySection">
+          <span class="nav-icon" aria-hidden="true">&#128338;</span>
+          <span class="nav-label">Order History</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="pos-status-card">
+          <div class="status-dot"></div>
+          <div>
+            <p class="status-title">Terminal Online</p>
+            <p class="status-sub">Local Storage Active</p>
+          </div>
+        </div>
+        <button id="sidebarNewOrderBtn" class="btn btn-primary btn-full" type="button">
+          + New Order
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <div class="main-wrapper">
+      <!-- Top Header Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Open navigation menu">
+            &#9776;
+          </button>
+          <div>
+            <h1 id="pageTitle" class="page-title">Dashboard</h1>
+            <p id="liveClock" class="page-subtitle">Loading date &amp; time...</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="quickCartBtn" class="btn btn-outline cart-pill-btn" type="button" aria-label="View current order cart">
+            <span>&#128722; Cart</span>
+            <span id="topbarCartCount" class="pill-count">0</span>
+            <span id="topbarCartTotal" class="pill-total">&#8377;0.00</span>
+          </button>
+          <button id="topbarNewOrderBtn" class="btn btn-primary" type="button">
+            + Create Order
+          </button>
+        </div>
+      </header>
+
+      <!-- Toast Notification Banner -->
+      <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+      <!-- Main Content Views -->
+      <main class="main-content">
+        <!-- ========== SECTION A: DASHBOARD ========== -->
+        <section id="dashboardSection" class="view-section active" aria-labelledby="dashboardHeading">
+          <div class="welcome-banner">
+            <div class="welcome-copy">
+              <span class="welcome-kicker">Spice &amp; Ember Bistro &bull; POS Terminal #01</span>
+              <h2 id="dashboardHeading">Welcome back, Front Desk Team!</h2>
+              <p>
+                Manage dine-in and takeaway orders, calculate GST &amp; discounts automatically,
+                and print crisp customer invoices in seconds.
+              </p>
+              <div class="welcome-actions">
+                <button id="dashNewOrderBtn" class="btn btn-primary" type="button">
+                  &#127869; Start New Order
+                </button>
+                <button id="dashViewHistoryBtn" class="btn btn-cream" type="button">
+                  View Order History
+                </button>
+              </div>
+            </div>
+            <div class="welcome-visual" aria-hidden="true">
+              <img src="assets/images/logo.svg" alt="" class="welcome-logo" />
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-icon kpi-orange" aria-hidden="true">&#127858;</div>
+              <div class="kpi-info">
+                <span class="kpi-label">Total Menu Items</span>
+                <strong id="kpiMenuCount" class="kpi-value">0</strong>
+                <span class="kpi-meta">Across 7 cuisines &amp; courses</span>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-icon kpi-brown" aria-hidden="true">&#128203;</div>
+              <div class="kpi-info">
+                <span class="kpi-label">Total Orders</span>
+                <strong id="kpiTotalOrders" class="kpi-value">0</strong>
+                <span class="kpi-meta">Saved in browser storage</span>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-icon kpi-green" aria-hidden="true">&#8377;</div>
+              <div class="kpi-info">
+                <span class="kpi-label">Today's Sales</span>
+                <strong id="kpiTodaySales" class="kpi-value">&#8377;0.00</strong>
+                <span id="kpiTodayCount" class="kpi-meta">0 orders billed today</span>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-icon kpi-amber" aria-hidden="true">&#128722;</div>
+              <div class="kpi-info">
+                <span class="kpi-label">Active Cart</span>
+                <strong id="kpiActiveCart" class="kpi-value">&#8377;0.00</strong>
+                <span id="kpiActiveItems" class="kpi-meta">0 items selected</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Recent Transactions -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Recent Transactions</h3>
+                <p class="card-subtitle">Latest invoices generated from this terminal</p>
+              </div>
+              <button id="dashAllHistoryBtn" class="btn btn-outline btn-sm" type="button">See All</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Invoice No.</th>
+                    <th>Customer</th>
+                    <th>Table</th>
+                    <th>Date &amp; Time</th>
+                    <th>Payment</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="recentTransactionsBody">
+                  <tr>
+                    <td colspan="7" class="empty-table-cell">No orders placed yet. Click "Start New Order" to create a bill.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== SECTION B: FOOD MENU & LIVE CART ========== -->
+        <section id="menuSection" class="view-section" aria-labelledby="menuHeading">
+          <div class="pos-layout">
+            <!-- Left: Search, Categories & Food Grid -->
+            <div class="pos-menu-pane">
+              <div class="menu-controls card">
+                <div class="menu-header-row">
+                  <div>
+                    <h2 id="menuHeading" class="card-title">Restaurant Food Menu</h2>
+                    <p class="card-subtitle">Select dishes to add to the active customer bill</p>
+                  </div>
+                  <div class="search-box">
+                    <span class="search-icon" aria-hidden="true">&#128269;</span>
+                    <input
+                      id="foodSearchInput"
+                      type="search"
+                      placeholder="Search Paneer Tikka, Dosa, Coffee..."
+                      aria-label="Search food items"
+                    />
+                  </div>
+                </div>
+
+                <!-- 7 Required Category Filters -->
+                <div id="categoryFilters" class="category-chips" role="tablist" aria-label="Food Categories">
+                  <button class="chip active" type="button" data-category="All">All Items</button>
+                  <button class="chip" type="button" data-category="Starters">Starters</button>
+                  <button class="chip" type="button" data-category="Main Course">Main Course</button>
+                  <button class="chip" type="button" data-category="Indian Food">Indian Food</button>
+                  <button class="chip" type="button" data-category="Chinese Food">Chinese Food</button>
+                  <button class="chip" type="button" data-category="Fast Food">Fast Food</button>
+                  <button class="chip" type="button" data-category="Beverages">Beverages</button>
+                  <button class="chip" type="button" data-category="Desserts">Desserts</button>
+                </div>
+              </div>
+
+              <!-- Food Cards Grid -->
+              <div id="menuGrid" class="menu-grid" aria-live="polite"></div>
+            </div>
+
+            <!-- Right: Quick Order Cart Drawer Panel -->
+            <aside class="pos-cart-pane card" aria-label="Active Order Summary">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Current Order</h3>
+                  <p id="miniOrderNumber" class="card-subtitle">Order #ORD-1001</p>
+                </div>
+                <button id="clearCartQuickBtn" class="btn btn-ghost btn-sm" type="button">Clear</button>
+              </div>
+
+              <div id="miniCartItems" class="mini-cart-list"></div>
+
+              <div class="mini-cart-footer">
+                <div class="summary-line">
+                  <span>Subtotal</span>
+                  <strong id="miniSubtotal">&#8377;0.00</strong>
+                </div>
+                <div class="summary-line">
+                  <span>Est. Total (incl. Disc &amp; GST)</span>
+                  <strong id="miniGrandTotal" class="accent-amount">&#8377;0.00</strong>
+                </div>
+                <button id="proceedToBillingBtn" class="btn btn-primary btn-full" type="button">
+                  Proceed to Billing &amp; Payment &rarr;
+                </button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ========== SECTIONS C, D, E, G: ORDER MANAGEMENT, BILLING, CUSTOMER & PAYMENT ========== -->
+        <section id="billingSection" class="view-section" aria-labelledby="billingHeading">
+          <div class="billing-grid">
+            <!-- Left Column: Cart + Customer Details -->
+            <div class="billing-left">
+              <!-- C. Order Management Cart -->
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 id="billingHeading" class="card-title">Order Management (Cart)</h2>
+                    <p class="card-subtitle">Adjust item quantities or remove items before generating the bill</p>
+                  </div>
+                  <button id="addMoreItemsBtn" class="btn btn-outline btn-sm" type="button">
+                    + Add More Items
+                  </button>
+                </div>
+
+                <div id="cartContainer" class="cart-container"></div>
+              </article>
+
+              <!-- E. Customer Details Form -->
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Customer &amp; Table Details</h3>
+                    <p class="card-subtitle">Required fields must be completed before generating the bill</p>
+                  </div>
+                  <span class="required-note">* Required</span>
+                </div>
+
+                <form id="customerForm" class="customer-form" novalidate>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="customerName">Customer Name <span class="req">*</span></label>
+                      <input id="customerName" name="customerName" type="text" placeholder="e.g., Aarav Sharma" required />
+                      <span id="customerNameError" class="error-text" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="customerMobile">Mobile Number <span class="req">*</span></label>
+                      <input id="customerMobile" name="customerMobile" type="tel" maxlength="10" placeholder="10-digit mobile number" required />
+                      <span id="customerMobileError" class="error-text" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="tableNumber">Table Number <span class="req">*</span></label>
+                      <select id="tableNumber" name="tableNumber" required>
+                        <option value="">Select Table / Service</option>
+                        <option value="Table 01">Table 01</option>
+                        <option value="Table 02">Table 02</option>
+                        <option value="Table 03">Table 03</option>
+                        <option value="Table 04">Table 04</option>
+                        <option value="Table 05">Table 05</option>
+                        <option value="Table 06">Table 06</option>
+                        <option value="Table 07">Table 07</option>
+                        <option value="Table 08">Table 08</option>
+                        <option value="VIP Lounge">VIP Lounge</option>
+                        <option value="Takeaway">Takeaway</option>
+                      </select>
+                      <span id="tableNumberError" class="error-text" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="orderNumber">Order Number <span class="req">*</span></label>
+                      <input id="orderNumber" name="orderNumber" type="text" readonly required />
+                      <span id="orderNumberError" class="error-text" role="alert"></span>
+                    </div>
+
+                    <div class="form-group form-group-full">
+                      <label for="orderDateTime">Order Date &amp; Time <span class="req">*</span></label>
+                      <input id="orderDateTime" name="orderDateTime" type="datetime-local" required />
+                      <span id="orderDateTimeError" class="error-text" role="alert"></span>
+                    </div>
+                  </div>
+                </form>
+              </article>
+            </div>
+
+            <!-- Right Column: Billing Calculator & Payment -->
+            <div class="billing-right">
+              <!-- D. Automatic Billing Calculator -->
+              <article class="card billing-calculator-card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Billing Calculator</h3>
+                    <p class="card-subtitle">Live automatic tax &amp; discount breakdown</p>
+                  </div>
+                </div>
+
+                <div class="calc-controls">
+                  <div class="control-block">
+                    <div class="control-label-row">
+                      <label for="discountInput">Discount (%)</label>
+                      <div class="preset-pills" aria-label="Discount presets">
+                        <button type="button" class="preset-btn active" data-discount="0">0%</button>
+                        <button type="button" class="preset-btn" data-discount="5">5%</button>
+                        <button type="button" class="preset-btn" data-discount="10">10%</button>
+                        <button type="button" class="preset-btn" data-discount="15">15%</button>
+                      </div>
+                    </div>
+                    <input id="discountInput" type="number" min="0" max="100" step="0.5" value="0" />
+                  </div>
+
+                  <div class="control-block">
+                    <div class="control-label-row">
+                      <label for="gstSelect">GST Rate (%)</label>
+                      <span class="tax-badge">Default 5%</span>
+                    </div>
+                    <select id="gstSelect">
+                      <option value="0">0% (Exempt)</option>
+                      <option value="5" selected>5% (Standard Restaurant Demo)</option>
+                      <option value="12">12% (AC / Specified)</option>
+                      <option value="18">18% (Premium / Hotel)</option>
+                    </select>
+                    <p class="gst-disclaimer">
+                      <strong>Note:</strong> Default GST rate is set to 5% for demonstration. The rate is
+                      configurable, and actual GST applicability depends on the restaurant's tax classification.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="bill-breakdown">
+                  <div class="breakdown-row">
+                    <span>Subtotal</span>
+                    <span id="billSubtotal">&#8377;0.00</span>
+                  </div>
+                  <div class="breakdown-row discount-row">
+                    <span>Discount (<span id="billDiscountPct">0</span>%)</span>
+                    <span id="billDiscountAmt">- &#8377;0.00</span>
+                  </div>
+                  <div class="breakdown-row">
+                    <span>Taxable Amount</span>
+                    <span id="billTaxableAmt">&#8377;0.00</span>
+                  </div>
+                  <div class="breakdown-row">
+                    <span>GST (<span id="billGstPct">5</span>%)</span>
+                    <span id="billGstAmt">+ &#8377;0.00</span>
+                  </div>
+                  <div class="breakdown-divider"></div>
+                  <div class="breakdown-row grand-total-row">
+                    <span>Grand Total</span>
+                    <strong id="billGrandTotal">&#8377;0.00</strong>
+                  </div>
+                </div>
+              </article>
+
+              <!-- G. Payment Section -->
+              <article class="card payment-card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Payment Method</h3>
+                    <p class="card-subtitle">Simulated POS payment — no real payment gateway</p>
+                  </div>
+                  <span class="sim-badge">Simulated</span>
+                </div>
+
+                <div class="payment-options" role="radiogroup" aria-label="Payment Method">
+                  <label class="payment-option selected">
+                    <input type="radio" name="paymentMethod" value="Cash" checked />
+                    <span class="pay-icon" aria-hidden="true">&#128181;</span>
+                    <span class="pay-name">Cash</span>
+                  </label>
+                  <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="UPI" />
+                    <span class="pay-icon" aria-hidden="true">&#128241;</span>
+                    <span class="pay-name">UPI</span>
+                  </label>
+                  <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="Card" />
+                    <span class="pay-icon" aria-hidden="true">&#128179;</span>
+                    <span class="pay-name">Card</span>
+                  </label>
+                </div>
+
+                <div id="paymentConfirmation" class="payment-confirmation" hidden>
+                  <strong>&#10003; Payment Confirmed (Simulated)</strong>
+                  <p id="paymentConfirmText"></p>
+                </div>
+
+                <div class="billing-actions">
+                  <button id="generateBillBtn" class="btn btn-primary btn-full btn-lg" type="button">
+                    Confirm Payment &amp; Generate Bill
+                  </button>
+                  <button id="resetOrderBtn" class="btn btn-outline btn-full" type="button">
+                    New Order / Reset
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== SECTION F: INVOICE GENERATION ========== -->
+        <section id="invoiceSection" class="view-section" aria-labelledby="invoiceHeading">
+          <div class="invoice-toolbar no-print">
+            <div>
+              <h2 id="invoiceHeading" class="card-title">Customer Invoice</h2>
+              <p class="card-subtitle">Receipt-ready invoice layout</p>
+            </div>
+            <div class="toolbar-buttons">
+              <button id="invoiceBackBtn" class="btn btn-outline" type="button">
+                &larr; Back to Billing
+              </button>
+              <button id="downloadInvoiceBtn" class="btn btn-cream" type="button">
+                &#11015; Download Invoice
+              </button>
+              <button id="printInvoiceBtn" class="btn btn-primary" type="button">
+                &#128424; Print Bill
+              </button>
+              <button id="invoiceNewOrderBtn" class="btn btn-dark" type="button">
+                + New Order
+              </button>
+            </div>
+          </div>
+
+          <div id="invoiceEmptyState" class="card empty-invoice-card no-print">
+            <div class="empty-state-icon" aria-hidden="true">&#129534;</div>
+            <h3>No Invoice Generated Yet</h3>
+            <p>Add items to your cart, enter customer details, and click "Confirm Payment &amp; Generate Bill" to preview the receipt.</p>
+            <button id="goToMenuFromInvoiceBtn" class="btn btn-primary" type="button">Go to Food Menu</button>
+          </div>
+
+          <!-- Printable Receipt Paper -->
+          <article id="invoicePaper" class="invoice-paper" hidden aria-label="Printable Restaurant Invoice">
+            <header class="receipt-header">
+              <img src="assets/images/logo.svg" alt="Spice &amp; Ember Bistro" class="receipt-logo" />
+              <h2 class="receipt-restaurant">SPICE &amp; EMBER BISTRO</h2>
+              <p class="receipt-address">42 Heritage Food Street, Connaught Place, New Delhi - 110001</p>
+              <p class="receipt-meta">GSTIN: 07AABCS1429B1Z5 &bull; Tel: +91 98110 24567</p>
+              <div class="receipt-badge">TAX INVOICE</div>
+            </header>
+
+            <div class="receipt-divider"></div>
+
+            <div class="receipt-info-grid">
+              <div>
+                <p><strong>Invoice No:</strong> <span id="invNumber">-</span></p>
+                <p><strong>Order No:</strong> <span id="invOrderNumber">-</span></p>
+                <p><strong>Date &amp; Time:</strong> <span id="invDateTime">-</span></p>
+              </div>
+              <div class="receipt-info-right">
+                <p><strong>Customer:</strong> <span id="invCustomerName">-</span></p>
+                <p><strong>Mobile:</strong> <span id="invCustomerMobile">-</span></p>
+                <p><strong>Table:</strong> <span id="invTableNumber">-</span></p>
+              </div>
+            </div>
+
+            <div class="receipt-divider"></div>
+
+            <table class="receipt-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th class="num">Qty</th>
+                  <th class="num">Rate</th>
+                  <th class="num">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="invItemsBody"></tbody>
+            </table>
+
+            <div class="receipt-divider"></div>
+
+            <div class="receipt-totals">
+              <div class="receipt-total-row">
+                <span>Subtotal</span>
+                <span id="invSubtotal">&#8377;0.00</span>
+              </div>
+              <div class="receipt-total-row">
+                <span>Discount (<span id="invDiscountPct">0</span>%)</span>
+                <span id="invDiscountAmt">- &#8377;0.00</span>
+              </div>
+              <div class="receipt-total-row">
+                <span>Taxable Amount</span>
+                <span id="invTaxableAmt">&#8377;0.00</span>
+              </div>
+              <div class="receipt-total-row">
+                <span>GST (<span id="invGstPct">5</span>%)</span>
+                <span id="invGstAmt">&#8377;0.00</span>
+              </div>
+              <div class="receipt-total-row receipt-grand-total">
+                <span>Final Payable Amount</span>
+                <strong id="invGrandTotal">&#8377;0.00</strong>
+              </div>
+            </div>
+
+            <div class="receipt-divider"></div>
+
+            <div class="receipt-payment-box">
+              <span><strong>Payment Mode:</strong> <span id="invPaymentMethod">Cash</span></span>
+              <span class="paid-stamp">PAID (SIMULATED DEMO)</span>
+            </div>
+
+            <footer class="receipt-footer">
+              <p class="thank-you">Thank you for dining with Spice &amp; Ember Bistro!</p>
+              <p class="receipt-note">We look forward to serving you again. GST rate shown is configurable for academic demonstration.</p>
+            </footer>
+          </article>
+        </section>
+
+        <!-- ========== SECTION H: ORDER HISTORY ========== -->
+        <section id="historySection" class="view-section" aria-labelledby="historyHeading">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 id="historyHeading" class="card-title">Order History</h2>
+                <p class="card-subtitle">All completed orders stored persistently in browser localStorage</p>
+              </div>
+              <div class="toolbar-buttons">
+                <input id="historySearchInput" type="search" class="history-search" placeholder="Search invoice or customer..." aria-label="Search order history" />
+                <button id="clearHistoryBtn" class="btn btn-outline btn-sm" type="button">Clear History</button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Invoice No.</th>
+                    <th>Customer Name</th>
+                    <th>Table</th>
+                    <th>Date &amp; Time</th>
+                    <th>Items</th>
+                    <th>Payment Method</th>
+                    <th>Total Amount</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="orderHistoryBody">
+                  <tr>
+                    <td colspan="8" class="empty-table-cell">No saved orders found in localStorage.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
